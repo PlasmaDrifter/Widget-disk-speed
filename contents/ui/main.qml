@@ -44,9 +44,9 @@ PlasmoidItem {
         property real rateMiB: 0
         property bool primed: false
 
-        // Receive every ~500ms ksystemstats tick so Timer windows integrate all I/O
-        // instead of dropping 90% of samples via updateRateLimit.
-        updateRateLimit: 0
+        // Rate-limit sensor ticks to the configured update interval so ksystemstats
+        // doesn't wake up and push 500ms updates across all drive channels when idle.
+        updateRateLimit: root.updateMs
         enabled: sensorId.length > 0
 
         function resetChannel() {
