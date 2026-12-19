@@ -45,7 +45,7 @@
       <default>HD 3TB</default>
     </entry>
     <entry name="drive3Device" type="String">
-      <default>sdb1</default>
+      <default>sdb</default>
     </entry>
     <entry name="drive3ReadColor" type="Color">
       <default>#2bc24d</default>
@@ -62,7 +62,7 @@
       <default>HD 4TB</default>
     </entry>
     <entry name="drive4Device" type="String">
-      <default>sdd1</default>
+      <default>sdd</default>
     </entry>
     <entry name="drive4ReadColor" type="Color">
       <default>#2bc24d</default>
@@ -79,7 +79,7 @@
       <default>HD 8TB</default>
     </entry>
     <entry name="drive5Device" type="String">
-      <default>sda1</default>
+      <default>sda</default>
     </entry>
     <entry name="drive5ReadColor" type="Color">
       <default>#2bc24d</default>

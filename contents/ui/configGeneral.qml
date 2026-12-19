@@ -3,46 +3,80 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Dialogs
 import org.kde.kirigami as Kirigami
+import org.kde.kcmutils as KCM
 
-QQC2.ScrollView {
+KCM.SimpleKCM {
     id: root
 
-    contentWidth: availableWidth
-
     property alias cfg_drive1Label: drive1LabelField.text
+    property string cfg_drive1LabelDefault
     property alias cfg_drive1Device: drive1DeviceField.text
+    property string cfg_drive1DeviceDefault
     property alias cfg_drive1ReadColor: drive1ReadSwatch.color
+    property color cfg_drive1ReadColorDefault
     property alias cfg_drive1WriteColor: drive1WriteSwatch.color
+    property color cfg_drive1WriteColorDefault
     property alias cfg_drive1MaxMiB: drive1MaxSpin.value
+    property int cfg_drive1MaxMiBDefault
 
     property alias cfg_drive2Label: drive2LabelField.text
+    property string cfg_drive2LabelDefault
     property alias cfg_drive2Device: drive2DeviceField.text
+    property string cfg_drive2DeviceDefault
     property alias cfg_drive2ReadColor: drive2ReadSwatch.color
+    property color cfg_drive2ReadColorDefault
     property alias cfg_drive2WriteColor: drive2WriteSwatch.color
+    property color cfg_drive2WriteColorDefault
     property alias cfg_drive2MaxMiB: drive2MaxSpin.value
+    property int cfg_drive2MaxMiBDefault
 
     property alias cfg_drive3Label: drive3LabelField.text
+    property string cfg_drive3LabelDefault
     property alias cfg_drive3Device: drive3DeviceField.text
+    property string cfg_drive3DeviceDefault
     property alias cfg_drive3ReadColor: drive3ReadSwatch.color
+    property color cfg_drive3ReadColorDefault
     property alias cfg_drive3WriteColor: drive3WriteSwatch.color
+    property color cfg_drive3WriteColorDefault
     property alias cfg_drive3MaxMiB: drive3MaxSpin.value
+    property int cfg_drive3MaxMiBDefault
 
     property alias cfg_drive4Label: drive4LabelField.text
+    property string cfg_drive4LabelDefault
     property alias cfg_drive4Device: drive4DeviceField.text
+    property string cfg_drive4DeviceDefault
     property alias cfg_drive4ReadColor: drive4ReadSwatch.color
+    property color cfg_drive4ReadColorDefault
     property alias cfg_drive4WriteColor: drive4WriteSwatch.color
+    property color cfg_drive4WriteColorDefault
     property alias cfg_drive4MaxMiB: drive4MaxSpin.value
+    property int cfg_drive4MaxMiBDefault
 
     property alias cfg_drive5Label: drive5LabelField.text
+    property string cfg_drive5LabelDefault
     property alias cfg_drive5Device: drive5DeviceField.text
+    property string cfg_drive5DeviceDefault
     property alias cfg_drive5ReadColor: drive5ReadSwatch.color
+    property color cfg_drive5ReadColorDefault
     property alias cfg_drive5WriteColor: drive5WriteSwatch.color
+    property color cfg_drive5WriteColorDefault
     property alias cfg_drive5MaxMiB: drive5MaxSpin.value
+    property int cfg_drive5MaxMiBDefault
 
     property alias cfg_trackColor: trackSwatch.color
+    property color cfg_trackColorDefault
     property alias cfg_updateInterval: intervalSpin.value
+    property int cfg_updateIntervalDefault
+    property int cfg_barLength
+    property int cfg_barLengthDefault
     property alias cfg_barThickness: barThicknessSpin.value
+    property int cfg_barThicknessDefault
     property alias cfg_smoothingPercent: smoothingSpin.value
+    property int cfg_smoothingPercentDefault
+    property int cfg_popupWidth
+    property int cfg_popupWidthDefault
+    property int cfg_popupHeight
+    property int cfg_popupHeightDefault
 
     // Reusable color-swatch + picker row. Single direct child of the
     // FormLayout (the RowLayout itself), so its FormData.label applies.
@@ -79,7 +113,6 @@ QQC2.ScrollView {
     }
 
     Kirigami.FormLayout {
-        width: root.availableWidth
         // --- Drive 1 ---
     Kirigami.Separator { Kirigami.FormData.label: i18n("Drive 1"); Kirigami.FormData.isSection: true }
     QQC2.TextField {
@@ -251,5 +284,5 @@ QQC2.ScrollView {
         to: 100
         stepSize: 5
     }
-}
+    }
 }

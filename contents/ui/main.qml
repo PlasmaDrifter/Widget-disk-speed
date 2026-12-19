@@ -75,7 +75,7 @@ PlasmoidItem {
             if (lastSampleMs > 0) {
                 var dt = now - lastSampleMs
                 if (dt > 0) {
-                    var maxDt = Math.max(1000, (updateInterval || 500) * 2)
+                    var maxDt = Math.max(1000, root.updateMs * 2)
                     var clampedDt = Math.min(dt, maxDt)
                     weightedSum += v * clampedDt
                     totalDt += clampedDt
@@ -439,41 +439,20 @@ PlasmoidItem {
             }
         }
 
-        RowLayout {
+        GridLayout {
             anchors.fill: parent
             anchors.margins: compact.margin
-            spacing: compact.barGap
-            visible: !compact.vertical
+            columns: compact.vertical ? 1 : 5
+            rowSpacing: compact.barGap
+            columnSpacing: compact.barGap
 
             Repeater {
                 model: 5
                 delegate: CompactBar {
                     required property int index
                     readonly property var slotObj: root.slotList[index]
-                    horizontalFill: false
-                    animEnabled: !compact.vertical
-                    readRate: slotObj.readRate
-                    writeRate: slotObj.writeRate
-                    maxRate: slotObj.maxRate
-                    readColor: slotObj.readColor
-                    writeColor: slotObj.writeColor
-                }
-            }
-        }
-
-        ColumnLayout {
-            anchors.fill: parent
-            anchors.margins: compact.margin
-            spacing: compact.barGap
-            visible: compact.vertical
-
-            Repeater {
-                model: 5
-                delegate: CompactBar {
-                    required property int index
-                    readonly property var slotObj: root.slotList[index]
-                    horizontalFill: true
-                    animEnabled: compact.vertical
+                    horizontalFill: compact.vertical
+                    animEnabled: compact.visible
                     readRate: slotObj.readRate
                     writeRate: slotObj.writeRate
                     maxRate: slotObj.maxRate
